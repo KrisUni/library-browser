@@ -1,0 +1,55 @@
+# Example library.toml for the library browser. Put one in your project (or let discover.py write a starter) and run
+#     python3 -I server.py --config path/to/library.toml
+# Paths are relative to this file; "~" and globs work ("**" matches any depth).
+
+name = "My Game"
+data = "."                       # lists/, picks.json, library_picks.json, actions.json, proposals/ (default: this folder)
+cache = ".library-cache"         # scan index and thumbnails; safe to delete
+clipdata = ".library-cache/clips"  # where the Animations tab's exportClip saves bone keys
+
+[tools]
+blender = "blender"              # used for Blender kit actions (headless)
+
+[actions]
+reference_files = ["**/*.blend"] # a loose file named inside any of these is never moved or deleted
+backups = "backups"              # kit .blend copies before an asset is removed (three newest kept)
+
+# Animations tab: folders or zips of .fbx clips (or Unreal exports, .json.gz)
+[[animations]]
+id = "mocap"
+label = "Mocap pack"
+path = "~/Downloads/Mocap Pack.zip"
+prefix = "Mocap Pack/Animations/"   # only inside zips: the folder holding the clips
+
+# Assets, VFX, Textures, Materials tabs
+[[libraries]]
+id = "project"
+label = "Unreal project"
+kind = "unreal"                  # editor-saved .uasset files: class, tags and stored thumbnail
+path = "MyGame/Content"
+mount = "/Game"
+project = true                   # the game's own: moves and deletes go through the editor
+
+[[libraries]]
+kind = "fab"                     # every Fab download: Unreal packs and Megascans texture folders (read-only)
+path = "~/.local/share/com.epicgames.eglv2/FabLibrary"
+
+[[libraries]]
+id = "kits"
+label = "Blender kits"
+kind = "blender-kits"            # folders with previews/<asset>.png next to a .blend
+path = "blender/assets"
+
+[[libraries]]
+id = "tex"
+label = "Textures"
+kind = "files"
+tab = "textures"                 # optional: put everything here in one tab
+path = "textures"
+
+[[libraries]]
+id = "vfxkit"
+label = "VFX kit"
+kind = "zip"
+tab = "vfx"
+path = "~/Downloads/VFX_Kit.zip"
