@@ -5,7 +5,8 @@
 // the page polls /api/lib/version and reloads when the libraries change. Left: sources and folders; middle: a grid of
 // previews; right: the picked item, viewed as an image, a tiled texture, a flipbook played frame by frame, a mesh in 3D,
 // or a texture set on a sphere, with its tags and paths. Picks go to library_picks.json. Shortlists in lists/*.json
-// with "tab" set show at the top of that tab; ?tab=<tab>, ?list=<name>, ?q=<text> and ?item=<id> open one.
+// with "tab" set show at the top of that tab; ?tab=<tab>, ?list=<name>, ?q=<text>, ?src=<source>[/<folder>],
+// ?item=<id> and ?view=<3D|Play|Image|Tiled|Sphere> open one.
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
@@ -756,15 +757,21 @@ async function poll() {
 
 async function init() {
   await Promise.all([load(), loadPicks(), loadActions()]);
-  document.title = `${lib_name} · Library`;
+  document.title = `${lib_name} · Hoard`;
   if (params.get('q')) $('lbSearch').value = params.get('q');
   const want = params.get('list');
   const l = want && lists.find((x) => x.name === want);
   const t = l ? l.tab : params.get('tab');
   if (l) scope = { type: 'list', name: l.name };
+  const src = params.get('src');
+  if (src) { const [source, ...rest] = src.split('/'); scope = { type: 'src', source, prefix: rest.join('/') }; }
   if (TABS[t] || t === 'proposals') setTab(t);
   const item = params.get('item');
-  if (item && byId.has(item)) select(byId.get(item));
+  if (item && byId.has(item)) {
+    select(byId.get(item));
+    const v = params.get('view');
+    if (v && previewModes(current).includes(v)) { mode = v; renderPreviewBar(previewModes(current)); showPreview(); }
+  }
   else if (l && shown[0]) select(shown[0]);
   poll();
   setInterval(poll, 5000);

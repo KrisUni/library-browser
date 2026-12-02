@@ -1,4 +1,4 @@
-"""Library browser: one local page with tabs for a game project's Animations, Assets, VFX, Textures and Materials, plus
+"""Hoard: one local page with tabs for a game project's Animations, Assets, VFX, Textures and Materials, plus
 Proposals (options shown before a change is applied) and a queue of delete/move actions.
 
     python3 -I server.py --config <project>/library.toml [--port 8765]

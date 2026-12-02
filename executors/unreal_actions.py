@@ -3,7 +3,7 @@
 Run it in the editor (unreal-mcpython util.execute_python, or the editor's Python console):
 
     import runpy
-    m = runpy.run_path("/home/kushim/Projects/library-browser/executors/unreal_actions.py")
+    m = runpy.run_path("<hoard folder>/executors/unreal_actions.py")
     print(m["run"]("<data folder>/actions.json"))              # dry run: says what would happen
     print(m["run"]("<data folder>/actions.json", apply=True))  # does it
 
